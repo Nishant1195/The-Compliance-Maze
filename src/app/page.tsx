@@ -1,65 +1,87 @@
-import Image from "next/image";
+import React from 'react';
+import StatsBar from '@/components/StatsBar';
+import ClientTable from '@/components/ClientTable';
+import DeadlineTimeline from '@/components/DeadlineTimeline';
+import MissedDeadlinesSummary from '@/components/MissedDeadlinesSummary';
+import { parseClientProfiles, parseComplianceCalendar, parseMissedDeadlines } from '@/lib/csv-parser';
+import { getClientObligations, getDaysUntilDue, getStatus } from '@/lib/deadline-engine';
+import { DeadlineItem } from '@/types';
 
-export default function Home() {
+async function getDashboardData() {
+  const clients = parseClientProfiles();
+  const calendar = parseComplianceCalendar();
+  const missedLog = parseMissedDeadlines();
+
+  const upcomingDeadlines: DeadlineItem[] = [];
+  
+  clients.forEach(client => {
+    const obligations = getClientObligations(client, calendar);
+    
+    obligations.forEach(obligation => {
+      const days = getDaysUntilDue(obligation.due_date);
+      
+      const isPreviouslyMissed = missedLog.some(m => 
+        m.client_id === client.client_id && 
+        m.compliance_type === obligation.compliance_type &&
+        m.due_date === obligation.due_date
+      );
+
+      if (days <= 30) {
+        upcomingDeadlines.push({
+          client_id: client.client_id,
+          client_name: client.client_name,
+          compliance_type: obligation.compliance_type,
+          due_date: obligation.due_date,
+          days_until_due: days,
+          status: getStatus(days),
+          previously_missed: isPreviouslyMissed
+        });
+      }
+    });
+  });
+
+  upcomingDeadlines.sort((a, b) => a.days_until_due - b.days_until_due);
+
+  const stats = {
+    totalClients: clients.length,
+    deadlinesThisMonth: upcomingDeadlines.filter(d => d.days_until_due >= 0 && d.days_until_due <= 30).length,
+    overdueCount: upcomingDeadlines.filter(d => d.status === 'overdue').length,
+    criticalCount: upcomingDeadlines.filter(d => d.status === 'critical').length,
+  };
+
+  return {
+    stats,
+    clients: clients.map(c => ({
+      ...c,
+      obligations: getClientObligations(c, calendar).map(o => o.compliance_type)
+    })),
+    upcomingDeadlines,
+    missedDeadlines: missedLog
+  };
+}
+
+export default async function DashboardPage() {
+  const data = await getDashboardData();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <div className="space-y-6">
+      <header>
+        <h1 className="text-3xl font-extrabold text-slate-900 tracking-tight">Compliance Dashboard</h1>
+        <p className="text-slate-500 mt-1">Mehta & Associates Compliance Co-pilot — Live Monitoring</p>
+      </header>
+
+      <StatsBar stats={data.stats} />
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <div className="lg:col-span-2">
+          <ClientTable clients={data.clients} />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+        <div>
+          <DeadlineTimeline deadlines={data.upcomingDeadlines} />
         </div>
-      </main>
+      </div>
+
+      <MissedDeadlinesSummary missed={data.missedDeadlines} />
     </div>
   );
 }
