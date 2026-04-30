@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Mehta & Associates Compliance Co-pilot
 
-## Getting Started
+**Mehta & Associates Compliance Co-pilot** is a premium statutory management system designed for professional CA firms. It bridges the gap between raw accounting data and complex legal requirements through automation and state-of-the-art AI.
 
-First, run the development server:
+![System Overview](https://img.shields.io/badge/Status-Production--Ready-emerald?style=for-the-badge)
+![Tech Stack](https://img.shields.io/badge/Stack-Next.js%2014%20|%20TypeScript%20|%20Tailwind%204-blue?style=for-the-badge)
+![AI Powered](https://img.shields.io/badge/AI-Gemini%203%20Flash%20Preview-indigo?style=for-the-badge)
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🚀 Key Features
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 1. Compliance Dashboard
+*   **Real-time Monitoring**: Instant visibility into total clients, upcoming deadlines, and overdue obligations.
+*   **Client Directory**: Searchable database of 68 clients with automated compliance tagging (GST, PF, ESIC).
+*   **Deadline Engine**: Dynamic calculation of due dates and urgency levels (Critical, Warning, OK).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 2. Statutory Q&A Assistant
+*   **Expert Advisory**: AI-powered assistant grounded in Indian compliance law.
+*   **Mandatory Citations**: Every answer includes the specific Act, Section, and CBIC Circular reference.
+*   **Accuracy Benchmark**: Automated performance report page to verify model precision against training data.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 3. GSTR-3B Auto-Generator
+*   **Raw Tally Parser**: Transforms messy, unformatted CSV exports directly from Tally into structured tax drafts.
+*   **HSN Aggregation**: Automatically groups transactions by HSN code for precise tax liability calculation.
+*   **AI Analysis**: Generates filing summaries and detects anomalies in IGST/CGST/SGST splits.
+*   **Export Ready**: Download draft summaries in JSON or CSV format.
 
-## Learn More
+### 4. Gmail Reminder System
+*   **Automated Dispatch**: Identifies deadlines exactly 7 days or 1 day away.
+*   **Premium Templates**: Branded HTML emails with interactive "Share Documents" CTAs.
+*   **Secure Delivery**: Throttled sequential dispatch to ensure high deliverability via Gmail SMTP.
 
-To learn more about Next.js, take a look at the following resources:
+## 🛠️ Technology Stack
+*   **Frontend**: Next.js 14 (App Router), TypeScript, Tailwind CSS 4.
+*   **AI**: Google Gemini 3 Flash Preview (Experimental reasoning).
+*   **Data**: PapaParse (CSV processing), Mongoose (MongoDB Atlas connection).
+*   **Communications**: Nodemailer (Gmail SMTP integration).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📦 Getting Started
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Prerequisites
+*   Node.js 20+
+*   MongoDB Atlas URI
+*   Google Gemini API Key
+*   Gmail App Password
 
-## Deploy on Vercel
+### Installation
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/Nishant1195/The-Compliance-Maze.git
+   ```
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+3. Configure environment variables in `.env.local`:
+   ```env
+   GEMINI_API_KEY=...
+   MONGODB_URI=...
+   GMAIL_USER=...
+   GMAIL_APP_PASSWORD=...
+   ```
+4. Start the development server:
+   ```bash
+   npm run dev
+   ```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 📈 System Architecture
+The system follows a clean **Separation of Concerns** architecture:
+*   `/lib`: Core business logic (Parser, Mailer, AI Client).
+*   `/app/api`: Server-side REST endpoints.
+*   `/components`: Modular, reusable UI components.
+*   `/data`: Statutory datasets and circular indices.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+Developed for **Mehta & Associates** — Professional Statutory Advisory.

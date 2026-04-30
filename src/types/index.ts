@@ -53,3 +53,60 @@ export interface DashboardData {
   upcomingDeadlines: DeadlineItem[];
   missedDeadlines: MissedDeadline[];
 }
+
+export interface TallyTransaction {
+  voucher_date: string;
+  voucher_type: string;
+  party_name: string;
+  hsn_code: string;
+  particulars: string;
+  taxable_amount: number;
+  igst_rate: number;
+  igst_amount: number;
+  cgst_rate: number;
+  cgst_amount: number;
+  sgst_rate: number;
+  sgst_amount: number;
+  total_amount: number;
+  voucher_number: string;
+}
+
+export interface TaxTotals {
+  taxable_value: number;
+  igst: number;
+  cgst: number;
+  sgst: number;
+  total_tax: number;
+}
+
+export interface HSNSummary {
+  hsn_code: string;
+  description: string;
+  taxable_value: number;
+  igst: number;
+  cgst: number;
+  sgst: number;
+  transaction_count: number;
+}
+
+export interface GSTR3BSummary {
+  period: string;
+  outward_supplies: HSNSummary[];
+  inward_supplies: HSNSummary[];
+  total_outward: TaxTotals;
+  total_inward: TaxTotals;
+  net_tax_liability: TaxTotals;
+  itc_available: TaxTotals;
+  generated_at: string;
+}
+
+export interface ReminderItem {
+  id: string;
+  client_id: string;
+  client_name: string;
+  compliance_type: string;
+  due_date: string;
+  days_until_due: number;
+  reminder_type: '7-day' | '1-day';
+  penalty_per_day: number;
+}

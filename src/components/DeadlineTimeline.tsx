@@ -15,25 +15,26 @@ const DeadlineTimeline = ({ deadlines }: DeadlineTimelineProps) => {
       case 'critical':
         return { color: 'text-orange-600 bg-orange-50 border-orange-100', icon: Clock, label: 'CRITICAL' };
       case 'warning':
-        return { color: 'text-yellow-600 bg-yellow-50 border-yellow-100', icon: AlertTriangle, label: 'DUE SOON' };
+        return { color: 'text-amber-600 bg-amber-50 border-amber-100', icon: AlertTriangle, label: 'DUE SOON' };
       default:
-        return { color: 'text-green-600 bg-green-50 border-green-100', icon: CheckCircle2, label: 'OK' };
+        return { color: 'text-brand-600 bg-brand-50 border-brand-100', icon: CheckCircle2, label: 'OK' };
     }
   };
 
   return (
-    <div className="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden h-full">
-      <div className="p-6 border-b border-slate-100">
-        <h2 className="text-lg font-bold text-slate-800 flex items-center gap-2">
-          <Calendar size={20} className="text-blue-500" />
-          Upcoming Deadlines (30 Days)
+    <div className="glass-card overflow-hidden h-full">
+      <div className="p-8 border-b border-slate-100">
+        <h2 className="text-xl font-black text-slate-900 flex items-center gap-2">
+          <Calendar size={20} className="text-brand-600" />
+          Upcoming Deadlines
         </h2>
+        <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mt-1">Next 30 Days</p>
       </div>
 
-      <div className="divide-y divide-slate-100 overflow-y-auto max-h-[600px]">
+      <div className="divide-y divide-slate-100 overflow-y-auto max-h-[600px] bg-slate-50/20">
         {deadlines.length === 0 ? (
           <div className="p-12 text-center text-slate-500">
-            No upcoming deadlines in the next 30 days.
+            No upcoming deadlines.
           </div>
         ) : (
           deadlines.map((item, index) => {
@@ -41,34 +42,34 @@ const DeadlineTimeline = ({ deadlines }: DeadlineTimelineProps) => {
             const StatusIcon = info.icon;
             
             return (
-              <div key={`${item.client_id}-${item.compliance_type}-${index}`} className="p-4 hover:bg-slate-50 transition-colors group">
-                <div className="flex items-start justify-between">
+              <div key={`${item.client_id}-${item.compliance_type}-${index}`} className="p-6 hover:bg-white transition-colors group">
+                <div className="flex items-start justify-between gap-4">
                   <div className="flex-1">
                     <div className="flex items-center gap-2 mb-1">
-                      <p className="font-bold text-slate-900">{item.client_name}</p>
+                      <p className="font-black text-slate-900 text-sm leading-tight">{item.client_name}</p>
                       {item.previously_missed && (
-                        <span className="flex items-center gap-1 px-1.5 py-0.5 rounded bg-red-100 text-red-700 text-[10px] font-bold animate-pulse">
-                          <AlertTriangle size={10} /> PREVIOUSLY MISSED
+                        <span className="flex items-center gap-1 px-2 py-0.5 rounded bg-red-100 text-red-700 text-[9px] font-black uppercase tracking-tighter">
+                          <AlertTriangle size={10} /> MISS LOG DETECTED
                         </span>
                       )}
                     </div>
-                    <p className="text-sm text-slate-600 font-medium">{item.compliance_type}</p>
-                    <div className="flex items-center gap-4 mt-2">
-                      <div className="text-xs text-slate-500 flex items-center gap-1">
-                        <Calendar size={14} />
+                    <p className="text-xs text-brand-600 font-black uppercase tracking-wider">{item.compliance_type}</p>
+                    <div className="flex items-center gap-4 mt-3">
+                      <div className="text-[10px] font-bold text-slate-400 flex items-center gap-1 uppercase tracking-widest">
+                        <Calendar size={12} />
                         {format(parseISO(item.due_date), 'dd MMM yyyy')}
                       </div>
-                      <div className="text-xs font-semibold text-slate-700">
+                      <div className="text-[10px] font-black text-slate-700 uppercase tracking-widest">
                         {item.days_until_due < 0 
-                          ? `${Math.abs(item.days_until_due)} days late` 
-                          : item.days_until_due === 0 
-                            ? 'Due today' 
-                            : `${item.days_until_due} days remaining`}
+                           ? `${Math.abs(item.days_until_due)}D Late` 
+                           : item.days_until_due === 0 
+                             ? 'Due Today' 
+                             : `${item.days_until_due}D Left`}
                       </div>
                     </div>
                   </div>
                   
-                  <div className={`flex items-center gap-1 px-3 py-1.5 rounded-full border text-[11px] font-bold ${info.color}`}>
+                  <div className={`flex items-center gap-1 px-3 py-1.5 rounded-xl border text-[10px] font-black uppercase tracking-widest shadow-sm ${info.color}`}>
                     <StatusIcon size={14} />
                     {info.label}
                   </div>
