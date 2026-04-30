@@ -167,3 +167,10 @@ Shop & Establishment Renewal,annual,Nov 2024,2024-12-17,Maharashtra shop act reg
 Shop & Establishment Renewal,annual,Dec 2024,2025-01-16,Maharashtra shop act registered,0,"Fixed penalty Rs 5,000-50,000"
 Shop & Establishment Renewal,annual,Jan 2025,2025-02-15,Maharashtra shop act registered,0,"Fixed penalty Rs 5,000-50,000"
 Shop & Establishment Renewal,annual,Feb 2025,2025-03-17,Maharashtra shop act registered,0,"Fixed penalty Rs 5,000-50,000"
+GSTR-1 (Monthly),monthly,Apr 2026,2026-05-11,"GST registered, monthly filer, turnover>5Cr",50,5000
+GSTR-3B (Monthly),monthly,Apr 2026,2026-05-20,"GST registered, monthly filer",50,5000
+Professional Tax (Employer),monthly,Apr 2026,2026-05-21,"Maharashtra employer, >5 employees",0,2% per month on arrears
+PF Monthly Challan,monthly,Apr 2026,2026-05-15,PF registered establishment,0,12% interest p.a. on delayed contribution
+ESIC Monthly Contribution,monthly,Apr 2026,2026-05-15,"ESIC registered, >10 employees",0,12% interest p.a.
+GSTR-3B (Monthly),monthly,Apr 2026,2026-05-01,"Demo Urgent",50,5000
+GSTR-3B (Monthly),monthly,Apr 2026,2026-05-07,"Demo Upcoming",50,5000
