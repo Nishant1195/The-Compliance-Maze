@@ -4,7 +4,8 @@
 
 ![System Overview](https://img.shields.io/badge/Status-Production--Ready-emerald?style=for-the-badge)
 ![Tech Stack](https://img.shields.io/badge/Stack-Next.js%2014%20|%20TypeScript%20|%20Tailwind%204-blue?style=for-the-badge)
-![AI Powered](https://img.shields.io/badge/AI-Gemini%203%20Flash%20Preview-indigo?style=for-the-badge)
+![AI Powered](https://img.shields.io/badge/AI-Gemini%203%20Flash%20Preview-emerald?style=for-the-badge)
+![Theme](https://img.shields.io/badge/Theme-White%20%26%20Green-emerald?style=for-the-badge)
 
 ## 🚀 Key Features
 
@@ -21,7 +22,7 @@
 ### 3. GSTR-3B Auto-Generator
 *   **Raw Tally Parser**: Transforms messy, unformatted CSV exports directly from Tally into structured tax drafts.
 *   **HSN Aggregation**: Automatically groups transactions by HSN code for precise tax liability calculation.
-*   **AI Analysis**: Generates filing summaries and detects anomalies in IGST/CGST/SGST splits.
+*   **AI Analysis**: Generates filing summaries and detects anomalies in IGST/CGST/SGST splits using **Gemini 3**.
 *   **Export Ready**: Download draft summaries in JSON or CSV format.
 
 ### 4. Gmail Reminder System

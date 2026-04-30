@@ -36,14 +36,19 @@ const QAChat = () => {
       const response = await fetch('/api/qa', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: userMessage }),
+        body: JSON.stringify({ question: userMessage }),
       });
 
       const data = await response.json();
+      
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to get answer');
+      }
+
       setMessages(prev => [...prev, { role: 'assistant', content: data.answer }]);
     } catch (error) {
       console.error('QA Error:', error);
-      setMessages(prev => [...prev, { role: 'assistant', content: "I'm sorry, I encountered an error processing your request." }]);
+      setMessages(prev => [...prev, { role: 'assistant', content: "I'm sorry, I encountered an error processing your request. Please try asking again." }]);
     } finally {
       setIsLoading(false);
     }
@@ -51,7 +56,7 @@ const QAChat = () => {
 
   return (
     <div className="flex flex-col h-[700px] glass-card overflow-hidden">
-      {/* Header */}
+      {/* ... existing header ... */}
       <div className="bg-white p-6 border-b border-slate-100 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <div className="bg-brand-100 p-2.5 rounded-xl text-brand-600">
@@ -83,7 +88,7 @@ const QAChat = () => {
                   ? 'bg-white border border-slate-200 text-slate-800' 
                   : 'bg-white border border-brand-100 text-slate-800'
               }`}>
-                {m.content.split('\n').map((line, j) => (
+                {(m.content || '').split('\n').map((line, j) => (
                   <p key={j} className={line.startsWith('⚠️') ? 'mt-4 pt-4 border-t border-slate-100 text-[11px] font-bold text-slate-400 italic' : 'mb-2'}>
                     {line}
                   </p>
