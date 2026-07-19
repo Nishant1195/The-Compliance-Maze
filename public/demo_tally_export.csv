@@ -1,0 +1,13 @@
+voucher_date,voucher_type,party_name,hsn_code,particulars,taxable_amount,igst_rate,igst_amount,cgst_rate,cgst_amount,sgst_rate,sgst_amount,total_amount,voucher_number
+01-04-2024,Sales,Raj Industries Pvt Ltd,8481,Industrial Valves,150000,18,27000,0,0,0,0,177000,S-001
+02-04-2024,Sales,Shree Solutions,8481,Control Valves,85000,0,0,9,7650,9,7650,100300,S-002
+05-04-2024,Purchase,Sai Exports,8481,Steel Forgings,120000,18,21600,0,0,0,0,141600,P-001
+10-04-2024,Sales,Laxmi Industries,7307,Pipe Fittings,45000,0,0,9,4050,9,4050,53100,S-003
+12-04-2024,Purchase,Local Steel Supplier,7208,HR Sheets,200000,0,0,9,18000,9,18000,236000,P-002
+15-04-2024,Sales,Om Traders,8481,Valve Components,92000,18,16560,0,0,0,0,108560,S-004
+18-04-2024,Sales,Bharat Components,8481,Machined Parts,64000,0,0,9,5760,9,5760,75520,S-005
+20-04-2024,Purchase,Office Supplies Co,4817,Stationery,5000,0,0,6,300,6,300,5600,P-003
+22-04-2024,Sales,Sai Industries,8481,Assembly Units,310000,18,55800,0,0,0,0,365800,S-006
+25-04-2024,Purchase,Raw Material Hub,7208,MS Plates,175000,18,31500,0,0,0,0,206500,P-004
+28-04-2024,Sales,Vitthal Traders,7307,Castings,55000,0,0,9,4950,9,4950,64900,S-007
+30-04-2024,Purchase,Telecom Services,9984,Internet Bill,2500,0,0,9,225,9,225,2950,P-005
